@@ -1,0 +1,3972 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<!-- =====================================================
+     BAGIAN 1: HTML HEAD
+     Berisi pengaturan halaman, judul, font, dan CSS
+====================================================== -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Judul website yang muncul di tab browser -->
+<title>Muhammad Al Hafiz | Personal Website</title>
+
+<!-- Menghubungkan font Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Font Inter dan Outfit -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Menghubungkan Font Awesome untuk ikon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+<!-- =====================================================
+     BAGIAN 2: CSS
+     Mengatur warna, ukuran, posisi, animasi, dan tampilan
+====================================================== -->
+<style>
+
+/* -----------------------------------------------------
+   2.1 VARIABEL WARNA WEBSITE
+   Ubah warna utama website dari bagian ini
+------------------------------------------------------ */
+:root {
+  --bg: #f8f9fa;          /* Putih Bersih / Latar Belakang Utama */
+  --bg2: #f1f3f5;         /* Abu-abu Sangat Muda / Section Sekunder */
+  --card: #ffffff;        /* Putih Murni / Warna Kotak Kartu */
+  --blue: #8c6d53;        /* Cokelat Hangat / Warna Utama Pengganti Biru */
+  --cyan: #b08968;        /* Cokelat Muda / Aksen & Hover */
+  --text: #2b2d42;        /* Hitam Keabuan Gelap / Teks Utama agar kontras */
+  --muted: #6c757d;       /* Abu-abu / Subtitle & Keterangan */
+  --border: rgba(0, 0, 0, 0.08); /* Garis Pembatas Tipis yang Lembut */
+
+}
+
+
+/* -----------------------------------------------------
+   2.2 PENGATURAN DASAR WEBSITE
+------------------------------------------------------ */
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:30px;
+}
+
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font-family:inherit;
+}
+
+.container {
+  width:min(1120px,90%);
+  margin:auto;
+}
+
+section {
+  padding:100px 0;
+  position:relative;
+}
+
+.section-title {
+  font-size:clamp(30px,5vw,45px);
+  font-weight:800;
+  margin-bottom:15px;
+  letter-spacing:-1.5px;
+}
+
+.section-subtitle {
+  color:var(--muted);
+  line-height:1.8;
+  max-width:600px;
+  margin-bottom:45px;
+  font-size:14px;
+}
+
+.blue {
+  color:var(--blue);
+}
+
+
+/* -----------------------------------------------------
+   2.3 BACKGROUND GLOW
+   Efek cahaya biru pada latar belakang website
+------------------------------------------------------ */
+.background-glow {
+  position:fixed;
+  width:450px;
+  height:450px;
+  background:#8c6d53;
+  filter:blur(180px);
+  opacity:.13;
+  border-radius:50%;
+  top:-180px;
+  right:-100px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.background-glow.second {
+  top:60%;
+  left:-250px;
+  background:#b08968;
+}
+
+
+/* =====================================================
+   2.4 JELLY RADIO NAVBAR
+   Mengatur menu Home, About, Projects, Music, Gallery,
+   dan Contact beserta animasi ketika menu dipilih
+====================================================== */
+.navbar {
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(1000px,94%);
+  z-index:1000;
+  padding:10px;
+  background:rgba(248,249,250,.96);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:22px;
+  box-shadow:0 15px 45px rgba(0,0,0,.3);
+}
+
+/* Wadah semua menu navbar */
+.jelly-nav {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:100%;
+}
+
+/* Tampilan setiap tombol menu */
+.jelly-link {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  flex:1;
+  min-width:0;
+  padding:15px 12px;
+  border:1px solid transparent;
+  border-radius:15px;
+  background:transparent;
+  color:#6c757d;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  cursor:pointer;
+  overflow:hidden;
+
+  /* Animasi perpindahan menu */
+  transition:
+    flex .55s cubic-bezier(.34,1.56,.64,1),
+    background .35s ease,
+    color .35s ease,
+    border-color .35s ease,
+    transform .35s cubic-bezier(.34,1.56,.64,1),
+    box-shadow .35s ease;
+}
+
+/* Ukuran ikon navbar */
+.jelly-link i {
+  font-size:14px;
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Animasi teks navbar */
+.jelly-link span {
+  transition:transform .4s ease;
+}
+
+/* Efek ketika mouse diarahkan ke menu */
+.jelly-link:hover {
+  color:white;
+  background:rgba(140,109,83,.10);
+}
+
+/* Tampilan menu yang sedang aktif */
+.jelly-link.active {
+  flex:1.5;
+  color:white;
+  background:linear-gradient(135deg,#b08968,#8c6d53);
+  border-color:rgba(140,109,83,.35);
+  box-shadow:
+    0 5px 20px rgba(140,109,83,.30),
+    inset 0 1px 0 rgba(140,109,83,.14);
+  transform:scale(1.035);
+  z-index:2;
+}
+
+/* Animasi ikon menu aktif */
+.jelly-link.active i {
+  transform:scale(1.2) rotate(-8deg);
+}
+
+/* Efek lingkaran cahaya pada menu aktif */
+.jelly-link.active::after {
+  content:"";
+  position:absolute;
+  width:35px;
+  height:35px;
+  right:-12px;
+  top:-15px;
+  border-radius:50%;
+  background:rgba(140,109,83,.10);
+  pointer-events:none;
+}
+
+/* Animasi ketika menu diklik */
+.jelly-link.jelly-pop {
+  animation:jellyBounce .55s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Gerakan memantul pada navbar */
+@keyframes jellyBounce {
+  0% {transform:scale(1)}
+  35% {transform:scale(1.13,.88)}
+  65% {transform:scale(.96,1.08)}
+  100% {transform:scale(1.035)}
+}
+
+
+/* =====================================================
+   2.5 CSS HOME
+   Mengatur tampilan halaman utama website
+====================================================== */
+.home {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:130px;
+  overflow:hidden;
+}
+
+.home-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:40px;
+}
+
+/* Label personal website */
+.intro-label {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid rgba(140,109,83,.30);
+  background:rgba(140,109,83,.08);
+  padding:9px 15px;
+  border-radius:50px;
+  color:#8c6d53;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:25px;
+}
+
+/* Titik hijau status */
+.status-dot {
+  width:8px;
+  height:8px;
+  background:#8c6d53;
+  border-radius:50%;
+  box-shadow:0 0 12px #8c6d53;
+}
+
+/* Judul utama */
+.home h1 {
+  font-size:clamp(42px,6vw,72px);
+  line-height:1.08;
+  letter-spacing:-3px;
+  font-weight:900;
+}
+
+.home h1 span {
+  color:var(--blue);
+}
+
+/* Deskripsi Home */
+.home-description {
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+  margin:25px 0 30px;
+  max-width:520px;
+}
+
+/* Tombol Home */
+.home-buttons {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+/* Desain umum tombol */
+.btn {
+  padding:14px 23px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:13px;
+  transition:.3s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+/* Tombol utama */
+.btn-primary {
+  background:var(--blue);
+  color:white;
+}
+
+.btn-primary:hover {
+  background:#70543f;
+  transform:translateY(-3px);
+}
+
+/* Tombol garis luar */
+a.btn.btn-outline {
+  border: 1px solid #8c6d53;
+  background: #8c6d53;
+  color: #ffffff;
+  transition: .3s;
+}
+
+a.btn.btn-outline:hover {
+  background: #70543f;
+  border-color: #70543f;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* Teks informasi sosial */
+.social-text {
+  margin-top:40px;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+
+/* =====================================================
+   2.6 CSS LANYARD / FOTO PROFIL
+   Mengatur tali ID card, gantungan, dan foto
+====================================================== */
+.lanyard-area {
+  height:570px;
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  perspective:1200px;
+  overflow:visible;
+}
+
+/* Cahaya di belakang foto */
+.lanyard-glow {
+  position:absolute;
+  width:300px;
+  height:350px;
+  background:var(--blue);
+  filter:blur(140px);
+  opacity:.18;
+  top:120px;
+  border-radius:50%;
+}
+
+/* Keseluruhan gantungan */
+.lanyard-hanger {
+  position:relative;
+  width:280px;
+  height:520px;
+  transform-origin:top center;
+  touch-action:none;
+  cursor:grab;
+  z-index:2;
+  user-select:none;
+}
+
+.lanyard-hanger.dragging {
+  cursor:grabbing;
+}
+
+/* Bagian pengait atas */
+.lanyard-anchor {
+  width:18px;
+  height:18px;
+  background:linear-gradient(135deg,#f8f9fa,#b08968);
+  border-radius:50%;
+  margin:0 auto;
+  box-shadow:0 0 20px rgba(140,109,83,.22);
+  position:relative;
+  z-index:3;
+}
+
+/* Tali ID card */
+.strap {
+  width:35px;
+  height:190px;
+  margin:-2px auto 0;
+  position:relative;
+  background:linear-gradient(90deg,#f1f3f5,#b08968,#f1f3f5);
+  border-radius:5px;
+  box-shadow:inset 0 0 8px rgba(0,0,0,.4);
+  overflow:hidden;
+}
+
+/* Tulisan pada tali */
+.strap::before {
+  content:"HA • PERSONAL • HA • PERSONAL •";
+  position:absolute;
+  color:rgba(43,45,66,.65);
+  font-size:7px;
+  font-weight:900;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  left:12px;
+  top:8px;
+  letter-spacing:3px;
+}
+
+/* Tekstur tali */
+.strap::after {
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    rgba(140,109,83,.07) 2px,
+    transparent 4px
+  );
+}
+
+/* Pengait logam */
+.metal-clip {
+  width:27px;
+  height:35px;
+  border:5px solid #b08968;
+  border-top:0;
+  border-radius:0 0 12px 12px;
+  margin:-2px auto 0;
+  position:relative;
+  z-index:2;
+  box-shadow:0 3px 5px rgba(0,0,0,.4);
+}
+
+/* Wadah kartu foto */
+.badge-wrap {
+  width:245px;
+  height:285px;
+  margin:-2px auto 0;
+  perspective:1000px;
+  position:relative;
+}
+
+/* Kartu ID */
+.id-card {
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .75s;
+}
+
+/* Sisi kartu */
+.id-face {
+  position:absolute;
+  inset:0;
+  border-radius:19px;
+  overflow:hidden;
+  backface-visibility:hidden;
+  border:1px solid rgba(140,109,83,.20);
+  box-shadow:0 25px 60px rgba(0,0,0,.5);
+}
+
+/* Foto penuh pada kartu */
+.full-photo {
+  padding:0;
+  background:#0c1423;
+  overflow:hidden;
+  border-radius:19px;
+}
+
+/* Gambar foto profil */
+.full-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+
+
+/* =====================================================
+   2.7 CSS TENTANG SAYA
+   Mengatur kartu informasi About
+====================================================== */
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.about-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:30px;
+  transition:.3s;
+}
+
+.about-card:hover {
+  border-color:rgba(140,109,83,.35);
+  transform:translateY(-5px);
+}
+
+.about-card h3 {
+  font-size:20px;
+  margin-bottom:15px;
+}
+
+.about-card p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+
+/* =====================================================
+   2.8 CSS BIODATA
+   Mengatur kotak informasi biodata
+====================================================== */
+.bio-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.bio-item {
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:13px;
+}
+
+.bio-item small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.bio-item h4 {
+  margin-top:8px;
+  font-size:15px;
+}
+
+
+/* =====================================================
+   2.9 CSS RIWAYAT PENDIDIKAN
+   Mengatur garis timeline dan kartu pendidikan
+====================================================== */
+.timeline {
+  border-left:2px solid #8c6d53;
+  padding-left:30px;
+  display:grid;
+  gap:25px;
+}
+
+.timeline-item {
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:15px;
+}
+
+/* Titik pada timeline */
+.timeline-item::before {
+  content:"";
+  position:absolute;
+  left:-39px;
+  top:27px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--blue);
+  box-shadow:0 0 15px var(--blue);
+}
+
+.timeline-item small {
+  color:var(--blue);
+  font-weight:700;
+}
+
+.timeline-item h3 {
+  margin:9px 0;
+  font-size:17px;
+}
+
+.timeline-item p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+
+/* =====================================================
+   2.10 CSS PROJECT FOLDER
+   Mengatur tampilan folder proyek dan efek buka folder
+====================================================== */
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+  margin-top:35px;
+}
+
+.folder-project {
+  min-height:390px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  cursor:pointer;
+  padding:25px 10px;
+  border-radius:20px;
+  isolation:isolate;
+}
+
+/* Cahaya di belakang folder */
+.folder-project::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  background:radial-gradient(circle at center,rgba(49,133,255,.10),transparent 70%);
+  opacity:0;
+  transition:.4s;
+  z-index:-1;
+}
+
+.folder-project:hover::before,
+.folder-project.open::before {
+  opacity:1;
+}
+
+/* Area gambar folder */
+.folder-scene {
+  width:230px;
+  height:180px;
+  position:relative;
+  perspective:1000px;
+  transition:transform .5s;
+  z-index:2;
+}
+
+.folder-project:hover .folder-scene {
+  transform:translateY(-5px);
+}
+
+/* Bagian belakang folder */
+.folder-back {
+  position:absolute;
+  width:190px;
+  height:125px;
+  left:20px;
+  bottom:0;
+  background:linear-gradient(145deg,#8c6d53,#f1f3f5);
+  border:1px solid rgba(140,109,83,.16);
+  border-radius:12px;
+  box-shadow:0 15px 35px rgba(0,0,0,.3);
+}
+
+.folder-back::before {
+  content:"";
+  position:absolute;
+  width:75px;
+  height:15px;
+  top:-11px;
+  left:0;
+  background:#8c6d53;
+  border-radius:7px 7px 0 0;
+}
+
+/* Bagian depan folder */
+.folder-front {
+  position:absolute;
+  width:190px;
+  height:95px;
+  left:20px;
+  bottom:0;
+  border-radius:8px 8px 13px 13px;
+  background:linear-gradient(145deg,#8c6d53,#70543f);
+  border:1px solid rgba(140,109,83,.20);
+  transform-origin:bottom center;
+  transition:transform .65s;
+  box-shadow:0 15px 30px rgba(0,0,0,.35);
+  z-index:5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:rgba(43,45,66,.80);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+/* Efek folder terbuka */
+.folder-project:hover .folder-front,
+.folder-project.open .folder-front {
+  transform:rotateX(-48deg);
+}
+
+/* Kertas di dalam folder */
+.folder-paper {
+  position:absolute;
+  width:145px;
+  height:115px;
+  left:42px;
+  bottom:15px;
+  padding:13px;
+  border-radius:9px;
+  background:#f1f3f5;
+  color:#2b2d42;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+  transition:transform .75s,opacity .5s;
+  opacity:.95;
+  z-index:3;
+}
+
+.folder-paper:nth-of-type(2) {
+  transform:rotate(-7deg);
+  z-index:2;
+}
+
+.folder-paper:nth-of-type(3) {
+  transform:rotate(6deg);
+  z-index:3;
+}
+
+.folder-paper:nth-of-type(4) {
+  transform:rotate(-2deg);
+  z-index:4;
+}
+
+/* Tulisan pada kertas folder */
+.folder-paper strong {
+  display:block;
+  font-size:10px;
+  margin-bottom:8px;
+  color:#8c6d53;
+}
+
+.folder-paper span {
+  display:block;
+  height:4px;
+  width:90%;
+  background:#b08968;
+  border-radius:5px;
+  margin-bottom:7px;
+}
+
+.folder-paper span:nth-child(3) {
+  width:65%;
+}
+
+.folder-paper span:nth-child(4) {
+  width:78%;
+}
+
+/* Posisi kertas saat folder terbuka */
+.folder-project.open .folder-paper:nth-of-type(2) {
+  transform:translate(-65px,-85px) rotate(-18deg);
+}
+
+.folder-project.open .folder-paper:nth-of-type(3) {
+  transform:translateY(-115px) rotate(2deg);
+}
+
+.folder-project.open .folder-paper:nth-of-type(4) {
+  transform:translate(65px,-85px) rotate(17deg);
+}
+
+/* Catatan kecil yang muncul di sekitar folder */
+.float-note {
+  position:absolute;
+  width:105px;
+  min-height:65px;
+  padding:10px;
+  border-radius:10px;
+  background:linear-gradient(145deg,#ffffff,#f1f3f5);
+  color:#2b2d42;
+  box-shadow:0 12px 28px rgba(0,0,0,.3);
+  font-size:9px;
+  font-weight:700;
+  line-height:1.5;
+  opacity:0;
+  z-index:1;
+  pointer-events:none;
+  transition:transform .7s,opacity .4s;
+}
+
+.float-note b {
+  display:block;
+  color:#8c6d53;
+  font-size:10px;
+  margin-bottom:4px;
+}
+
+.note-one {
+  left:-5px;
+  top:15px;
+  transform:translate(40px,70px) rotate(-15deg) scale(.7);
+}
+
+.note-two {
+  right:-5px;
+  top:20px;
+  transform:translate(-40px,70px) rotate(15deg) scale(.7);
+}
+
+.note-three {
+  left:50%;
+  top:-10px;
+  transform:translate(-50%,90px) rotate(5deg) scale(.7);
+}
+
+/* Animasi catatan saat folder diarahkan atau dibuka */
+.folder-project:hover .note-one,
+.folder-project.open .note-one {
+  opacity:1;
+  transform:translate(-12px,-5px) rotate(-12deg) scale(1);
+}
+
+.folder-project:hover .note-two,
+.folder-project.open .note-two {
+  opacity:1;
+  transform:translate(12px,-5px) rotate(12deg) scale(1);
+}
+
+.folder-project:hover .note-three,
+.folder-project.open .note-three {
+  opacity:1;
+  transform:translate(-50%,-18px) rotate(3deg) scale(1);
+}
+
+/* Judul dan keterangan proyek */
+.folder-label {
+  margin-top:25px;
+  text-align:center;
+  position:relative;
+  z-index:6;
+}
+
+.folder-label small {
+  color:#8c6d53;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.folder-label h3 {
+  font-size:18px;
+  margin:9px 0;
+}
+
+.folder-label p {
+  color:#6c757d;
+  font-size:12px;
+}
+
+/* Deskripsi yang muncul saat folder dibuka */
+.folder-detail {
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  text-align:center;
+  transition:.5s;
+  color:#6c757d;
+  font-size:12px;
+  line-height:1.8;
+  max-width:290px;
+  position:relative;
+  z-index:6;
+}
+
+.folder-project.open .folder-detail {
+  max-height:160px;
+  opacity:1;
+  margin-top:15px;
+}
+
+/* Petunjuk membuka folder */
+.folder-hint {
+  color:#6c757d;
+  font-size:10px;
+  margin-top:12px;
+  letter-spacing:1px;
+  position:relative;
+  z-index:6;
+}
+
+
+/* =====================================================
+   2.11 CSS AURASOUND MUSIC PLAYER
+   Mengatur tampilan pemutar musik
+====================================================== */
+
+/* Latar belakang bagian musik */
+.music-section {
+  background:
+    radial-gradient(circle at 85% 20%,rgba(176,137,104,.06),transparent 30%),
+    var(--bg);
+}
+
+.music-section .section-subtitle {
+  margin-bottom:30px;
+}
+
+/* Aplikasi musik utama */
+.aura-app {
+  width:100%;
+  min-height:620px;
+  background:radial-gradient(circle at 20% 15%,#f8f9fa 0%,#f1f3f5 55%,#f8f9fa 100%);
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:22px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 25px 70px rgba(0,0,0,.4);
+  font-family:'Inter',sans-serif;
+}
+
+/* Efek kaca */
+.aura-glass {
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(140,109,83,.07);
+}
+
+/* Header aplikasi musik */
+.aura-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:8px 5px 20px;
+}
+
+/* Logo dan nama AuraSound */
+.aura-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+
+.aura-logo {
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#b08968,#8c6d53);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:19px;
+  box-shadow:0 0 25px rgba(140,109,83,.18);
+}
+
+.aura-brand h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#f1e7dd,#b08968,#8c6d53);
+  color:transparent;
+  background-clip:text;
+}
+
+.aura-brand small {
+  display:block;
+  color:#6c757d;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:2px;
+}
+
+/* Kolom pencarian lagu */
+.aura-search {
+  position:relative;
+  width:min(350px,45%);
+}
+
+.aura-search i {
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#6c757d;
+  font-size:12px;
+}
+
+.aura-search input {
+  width:100%;
+  height:42px;
+  background:rgba(140,109,83,.05);
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:30px;
+  padding:0 15px 0 40px;
+  color:white;
+  outline:none;
+  font-family:inherit;
+  font-size:11px;
+}
+
+.aura-search input:focus {
+  border-color:#b08968;
+}
+
+/* Profil pengguna musik */
+.aura-user {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:11px;
+  color:#2b2d42;
+}
+
+.aura-avatar {
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#b08968,#8c6d53);
+  display:grid;
+  place-items:center;
+  color:#2b2d42;
+  font-weight:900;
+}
+
+/* Isi utama pemutar musik */
+.aura-body {
+  display:grid;
+  grid-template-columns:205px minmax(0,1fr);
+  gap:13px;
+  flex:1;
+  min-height:420px;
+}
+
+/* Bagian koleksi musik */
+.aura-library,
+.aura-playlist {
+  background:rgba(248,249,250,.94);
+  border:1px solid rgba(140,109,83,.06);
+  border-radius:15px;
+  min-width:0;
+}
+
+.aura-library {
+  padding:18px 13px;
+}
+
+.aura-library-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#6c757d;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:16px;
+}
+
+.aura-library-heading i {
+  color:#8c6d53;
+}
+
+/* Filter koleksi musik */
+.aura-library-filter {
+  display:flex;
+  gap:7px;
+  margin-bottom:17px;
+}
+
+.aura-library-filter span {
+  background:rgba(140,109,83,.06);
+  padding:7px 10px;
+  border-radius:20px;
+  font-size:9px;
+  color:#6c757d;
+}
+
+/* Item koleksi musik */
+.aura-library-item {
+  width:100%;
+  border:0;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px;
+  border-radius:10px;
+  text-align:left;
+  color:white;
+  margin-bottom:5px;
+}
+
+.aura-library-item.active,
+.aura-library-item:hover {
+  background:rgba(140,109,83,.07);
+}
+
+.aura-library-icon {
+  width:39px;
+  height:39px;
+  border-radius:9px;
+  background:linear-gradient(135deg,#b08968,#8c6d53);
+  display:grid;
+  place-items:center;
+  color:#2b2d42;
+  flex-shrink:0;
+}
+
+.aura-library-item strong {
+  display:block;
+  font-size:10px;
+}
+
+.aura-library-item small {
+  display:block;
+  color:#6c757d;
+  font-size:9px;
+  margin-top:4px;
+}
+
+/* Area playlist */
+.aura-playlist {
+  overflow:hidden;
+  background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(241,243,245,.97) 48%);
+}
+
+/* Informasi playlist */
+.aura-playlist-head {
+  padding:25px 25px 20px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  background:radial-gradient(circle at 10% 10%,rgba(176,137,104,.12),transparent 55%);
+}
+
+/* Cover lagu */
+.aura-cover {
+  width:145px;
+  height:145px;
+  border-radius:15px;
+  flex-shrink:0;
+  background:linear-gradient(135deg,#f1f3f5,#ffffff,#e9ddd2);
+  display:grid;
+  place-items:center;
+  color:#8c6d53;
+  font-size:48px;
+  box-shadow:0 15px 35px rgba(0,0,0,.3);
+  overflow:hidden;
+}
+
+.aura-cover img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Tulisan informasi playlist */
+.aura-playlist-info {
+  min-width:0;
+}
+
+.aura-playlist-info small {
+  font-size:9px;
+  color:#6c757d;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.aura-playlist-info h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(25px,3vw,40px);
+  font-weight:800;
+  letter-spacing:-1px;
+  margin:10px 0 7px;
+  color:rgb(66, 65, 65);
+}
+
+.aura-playlist-info p {
+  font-size:11px;
+  line-height:1.6;
+  color:#6c757d;
+}
+
+.aura-playlist-info .aura-owner {
+  font-size:10px;
+  color:#2b2d42;
+  margin-top:12px;
+}
+
+/* Tombol playlist */
+.aura-actions {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:14px 23px;
+}
+
+.aura-main-play {
+  width:45px;
+  height:45px;
+  border:0;
+  border-radius:50%;
+  background:linear-gradient(135deg,#b08968,#8c6d53);
+  color:#2b2d42;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(140,109,83,.20);
+  transition:.2s;
+}
+
+.aura-main-play:hover {
+  transform:scale(1.08);
+}
+
+.aura-action {
+  background:transparent;
+  border:0;
+  color:#6c757d;
+  font-size:17px;
+  cursor:pointer;
+}
+
+.aura-action:hover {
+  color:#8c6d53;
+}
+
+/* Judul kolom daftar lagu */
+.aura-list-head {
+  display:grid;
+  grid-template-columns:35px minmax(0,1fr) 65px;
+  gap:10px;
+  padding:10px 20px;
+  margin:0 15px;
+  border-bottom:1px solid rgba(0,0,0,.08);
+  font-size:10px;
+  color:#6c757d;
+}
+
+/* Daftar lagu */
+.aura-list {
+  padding:8px 15px 18px;
+  max-height:260px;
+  overflow-y:auto;
+}
+
+/* Baris lagu */
+.aura-track {
+  width:100%;
+  display:grid;
+  grid-template-columns:35px minmax(0,1fr) 65px;
+  gap:10px;
+  align-items:center;
+  padding:9px 7px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  color:#6c757d;
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.aura-track:hover {
+  background:rgba(140,109,83,.06);
+}
+
+.aura-track.active {
+  background:linear-gradient(90deg,rgba(140,109,83,.10),rgba(176,137,104,.10));
+  border-color:rgba(140,109,83,.18);
+}
+
+.aura-track-number {
+  text-align:center;
+  font-size:11px;
+  color:#6c757d;
+}
+
+.aura-track.active .aura-track-number {
+  color:#8c6d53;
+}
+
+/* Informasi judul dan artis */
+.aura-track-main {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+}
+
+.aura-track-main img {
+  width:39px;
+  height:39px;
+  border-radius:8px;
+  object-fit:cover;
+  background:#2b2d42;
+}
+
+.aura-track-info {
+  min-width:0;
+}
+
+.aura-track-info strong {
+  display:block;
+  font-size:11px;
+  color:white;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.aura-track.active .aura-track-info strong {
+  color:#8c6d53;
+}
+
+.aura-track-info small {
+  display:block;
+  font-size:9px;
+  color:#6c757d;
+  margin-top:4px;
+}
+
+.aura-track-duration {
+  text-align:right;
+  font-size:10px;
+  color:#6c757d;
+}
+
+.aura-empty {
+  text-align:center;
+  color:#6c757d;
+  font-size:11px;
+  padding:25px;
+}
+
+/* Panel pemutar musik bagian bawah */
+.aura-bottom {
+  margin-top:13px;
+  padding:13px 16px;
+  display:grid;
+  grid-template-columns:1fr 1.5fr 1fr;
+  gap:15px;
+  align-items:center;
+  background:rgba(248,249,250,.96);
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:15px;
+  box-shadow:0 10px 35px rgba(0,0,0,.3);
+}
+
+/* Lagu yang sedang diputar */
+.aura-bottom-song {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+
+.aura-bottom-song img {
+  width:45px;
+  height:45px;
+  border-radius:9px;
+  object-fit:cover;
+  background:#2b2d42;
+}
+
+.aura-bottom-info {
+  min-width:0;
+}
+
+.aura-bottom-info strong {
+  display:block;
+  font-size:11px;
+  color:white;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.aura-bottom-info small {
+  display:block;
+  color:#6c757d;
+  font-size:9px;
+  margin-top:5px;
+}
+
+/* Kontrol pemutar musik */
+.aura-player-center {
+  min-width:0;
+}
+
+.aura-controls {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:17px;
+  margin-bottom:9px;
+}
+
+.aura-controls button {
+  background:transparent;
+  border:0;
+  color:#6c757d;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.aura-controls button:hover {
+  color:#8c6d53;
+}
+
+.aura-controls .aura-play-pause {
+  width:31px;
+  height:31px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#b08968,#8c6d53);
+  color:#2b2d42;
+  font-size:12px;
+}
+
+/* Garis durasi lagu */
+.aura-progress {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#6c757d;
+  font-size:9px;
+}
+
+.aura-progress input {
+  width:100%;
+  accent-color:#8c6d53;
+  cursor:pointer;
+}
+
+/* Pengaturan volume */
+.aura-volume {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  color:#6c757d;
+}
+
+.aura-volume button {
+  border:0;
+  background:none;
+  color:inherit;
+  cursor:pointer;
+}
+
+.aura-volume input {
+  width:75px;
+  accent-color:#8c6d53;
+  cursor:pointer;
+}
+
+/* Footer AuraSound */
+.aura-footer {
+  padding:10px 0 0;
+  text-align:center;
+  color:#6c757d;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.aura-footer i {
+  color:#8c6d53;
+}
+
+
+/* =====================================================
+   2.12 CSS GALERI
+   Mengatur tampilan foto dan geser galeri
+====================================================== */
+/* =========================================
+   GALLERY RESPONSIVE PORTRAIT & LANDSCAPE
+========================================= */
+
+.gallery-wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 0 30px;
+}
+
+.gallery-track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  padding: 15px 5px;
+  touch-action: pan-y;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+/* Ukuran kartu mengikuti bentuk foto */
+.gallery-item {
+  flex: 0 0 auto;
+  width: var(--gallery-width, 270px);
+  height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  scroll-snap-align: center;
+  background: #2b2d42;
+  border: 1px solid var(--border);
+  transition: border-color .3s, transform .3s;
+  cursor: pointer;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+/* Foto tidak dipotong */
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #0c1423;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Keterangan foto */
+.gallery-item span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 14px 14px;
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,.25)
+  );
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.gallery-note {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 5px;
+}
+
+/* Foto yang diperbesar */
+.image-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.30);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.image-modal.show {
+  display: flex;
+}
+
+.image-modal img {
+  max-width: 95%;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 35px;
+  color: white;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* =====================================================
+   2.13 CSS MODAL GALERI
+   Mengatur tampilan foto ketika diklik
+====================================================== */
+.image-modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.28);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+  padding:25px;
+}
+
+.image-modal.show {
+  display:flex;
+}
+
+.image-modal img {
+  max-width:90%;
+  max-height:85vh;
+  border-radius:15px;
+}
+
+/* Tombol tutup foto */
+.modal-close {
+  position:absolute;
+  top:25px;
+  right:30px;
+  font-size:35px;
+  color:white;
+  background:none;
+  border:0;
+  cursor:pointer;
+}
+
+
+/* =====================================================
+   2.14 CSS KONTAK DAN FOOTER
+   Mengatur bagian kontak dan tulisan paling bawah
+====================================================== */
+.contact-box {
+  background:linear-gradient(135deg,#d8d9dc,#f3f4f4);
+  border:1px solid var(--border);
+  padding:45px;
+  border-radius:20px;
+  text-align:center;
+}
+
+.contact-box h2 {
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.contact-box p {
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+footer.site-footer {
+  border-top:1px solid var(--border);
+  padding:25px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+
+
+/* =====================================================
+   2.15 RESPONSIVE TABLET
+   Tampilan website ketika dibuka di tablet
+====================================================== */
+@media(max-width:1050px) {
+  .aura-body {
+    grid-template-columns:180px minmax(0,1fr);
+  }
+}
+
+@media(max-width:850px) {
+
+  .home-grid {
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .home-description {
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .home-buttons {
+    justify-content:center;
+  }
+
+  .lanyard-area {
+    height:530px;
+    margin-top:10px;
+  }
+
+  .about-grid {
+    grid-template-columns:1fr;
+  }
+
+  .project-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  /* Navbar untuk layar tablet */
+  .navbar {
+    width:95%;
+    padding:8px;
+  }
+
+  .jelly-nav {
+    gap:5px;
+  }
+
+  .jelly-link {
+    padding:13px 7px;
+    font-size:11px;
+    gap:6px;
+  }
+
+  .jelly-link i {
+    font-size:12px;
+  }
+}
+
+
+/* =====================================================
+   2.16 RESPONSIVE HP
+   Tampilan website ketika dibuka di smartphone
+====================================================== */
+@media(max-width:600px) {
+
+  section {
+    padding:75px 0;
+  }
+
+  /* Navbar pada smartphone */
+  .navbar {
+    top:10px;
+    width:94%;
+    padding:8px;
+    border-radius:17px;
+  }
+
+  .jelly-nav {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+  }
+
+  .jelly-link {
+    min-width:0;
+    width:100%;
+    padding:12px 4px;
+    font-size:10px;
+    border-radius:11px;
+    gap:5px;
+  }
+
+  .jelly-link.active {
+    flex:initial;
+    transform:scale(1.04);
+  }
+
+  .jelly-link i {
+    font-size:11px;
+  }
+
+  /* Home HP */
+  .home {
+    padding-top:115px;
+  }
+
+  .home h1 {
+    letter-spacing:-2px;
+  }
+
+  /* Foto Lanyard HP */
+  .lanyard-area {
+    height:510px;
+    transform:scale(.9);
+    transform-origin:top center;
+  }
+
+  /* Folder proyek HP */
+  .project-grid {
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .folder-project {
+    min-height:400px;
+  }
+
+  /* Biodata HP */
+  .bio-grid {
+    grid-template-columns:1fr;
+  }
+
+  /* Kontak HP */
+  .contact-box {
+    padding:30px 20px;
+  }
+
+  /* Galeri HP */
+  .gallery-item {
+    flex-basis:230px;
+    height:300px;
+  }
+
+  .float-note {
+    width:90px;
+    font-size:8px;
+  }
+
+  /* Music Player HP */
+  .aura-app {
+    padding:10px;
+    min-height:0;
+    border-radius:16px;
+  }
+
+  .aura-header {
+    flex-wrap:wrap;
+    gap:12px;
+    padding:5px 2px 14px;
+  }
+
+  .aura-brand h3 {
+    font-size:17px;
+  }
+
+  .aura-logo {
+    width:36px;
+    height:36px;
+  }
+
+  .aura-search {
+    order:3;
+    width:100%;
+    max-width:none;
+  }
+
+  .aura-user {
+    font-size:10px;
+  }
+
+  .aura-body {
+    display:block;
+    min-height:0;
+  }
+
+  .aura-library {
+    display:none;
+  }
+
+  .aura-playlist {
+    min-height:420px;
+  }
+
+  .aura-playlist-head {
+    padding:18px 13px;
+    gap:13px;
+  }
+
+  .aura-cover {
+    width:95px;
+    height:95px;
+    font-size:32px;
+  }
+
+  .aura-playlist-info h3 {
+    font-size:24px;
+    margin:7px 0;
+  }
+
+  .aura-playlist-info p {
+    font-size:9px;
+  }
+
+  .aura-playlist-info small {
+    font-size:8px;
+  }
+
+  .aura-playlist-info .aura-owner {
+    font-size:9px;
+    margin-top:7px;
+  }
+
+  .aura-actions {
+    padding:10px 14px;
+  }
+
+  .aura-main-play {
+    width:40px;
+    height:40px;
+  }
+
+  .aura-list-head {
+    grid-template-columns:25px minmax(0,1fr) 45px;
+    margin:0 7px;
+    padding:9px 5px;
+  }
+
+  .aura-list {
+    padding:6px 7px 15px;
+    max-height:230px;
+  }
+
+  .aura-track {
+    grid-template-columns:25px minmax(0,1fr) 45px;
+    gap:6px;
+    padding:8px 4px;
+  }
+
+  .aura-track-main {
+    gap:8px;
+  }
+
+  .aura-track-main img {
+    width:34px;
+    height:34px;
+  }
+
+  .aura-track-info strong {
+    font-size:10px;
+  }
+
+  .aura-bottom {
+    grid-template-columns:1fr 1.3fr;
+    gap:8px;
+    padding:10px 7px;
+  }
+
+  .aura-bottom-song img {
+    width:36px;
+    height:36px;
+  }
+
+  .aura-bottom-info strong {
+    font-size:9px;
+  }
+
+  .aura-bottom-info small {
+    font-size:8px;
+  }
+
+  .aura-volume {
+    display:none;
+  }
+
+  .aura-controls {
+    gap:12px;
+  }
+
+  .aura-controls button {
+    font-size:10px;
+  }
+
+  .aura-controls .aura-play-pause {
+    width:27px;
+    height:27px;
+  }
+
+  .aura-progress {
+    gap:5px;
+    font-size:8px;
+  }
+}
+
+
+/* =====================================================
+   2.17 RESPONSIVE HP LAYAR KECIL
+====================================================== */
+@media(max-width:380px) {
+
+  .aura-cover {
+    width:78px;
+    height:78px;
+  }
+
+  .aura-playlist-info h3 {
+    font-size:20px;
+  }
+
+  .aura-bottom {
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+
+/* =====================================================
+   2.18 PENGATURAN ANIMASI
+   Mengurangi animasi jika perangkat meminta demikian
+====================================================== */
+@media(prefers-reduced-motion:reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+</style>
+</head>
+
+
+<!-- =====================================================
+     BAGIAN 3: HTML BODY
+     Berisi seluruh isi yang ditampilkan di website
+====================================================== -->
+<body>
+
+<!-- Background cahaya -->
+<div class="background-glow"></div>
+<div class="background-glow second"></div>
+
+
+<!-- =====================================================
+     3.1 HTML NAVBAR
+     Menu navigasi website
+====================================================== -->
+<nav class="navbar">
+  <div class="jelly-nav" id="jellyNav">
+
+    <!-- Menu Home -->
+    <a href="#home" class="jelly-link active" data-section="home">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+
+    <!-- Menu About -->
+    <a href="#tentang" class="jelly-link" data-section="tentang">
+      <i class="fa-solid fa-user"></i>
+      <span>About</span>
+    </a>
+
+    <!-- Menu Projects -->
+    <a href="#proyek" class="jelly-link" data-section="proyek">
+      <i class="fa-solid fa-folder-open"></i>
+      <span>Projects</span>
+    </a>
+
+    <!-- Menu Music -->
+    <a href="#musik" class="jelly-link" data-section="musik">
+      <i class="fa-solid fa-music"></i>
+      <span>Music</span>
+    </a>
+
+    <!-- Menu Gallery -->
+    <a href="#galeri" class="jelly-link" data-section="galeri">
+      <i class="fa-solid fa-images"></i>
+      <span>Gallery</span>
+    </a>
+
+    <!-- Menu Contact -->
+    <a href="#kontak" class="jelly-link" data-section="kontak">
+      <i class="fa-solid fa-envelope"></i>
+      <span>Contact</span>
+    </a>
+
+  </div>
+</nav>
+
+
+<!-- =====================================================
+     3.2 HTML HOME
+     Bagian halaman utama website
+====================================================== -->
+<section class="home" id="home">
+
+  <div class="container home-grid">
+
+    <!-- Teks perkenalan -->
+    <div class="home-text">
+
+      <div class="intro-label">
+        <span class="status-dot"></span>
+        PERSONAL WEBSITE
+      </div>
+
+      <h1>
+        Halo, Saya<br>
+        <span>Muhammad</span><br>
+        Al Hafiz.
+      </h1>
+
+      <p class="home-description">
+        Mahasiswa Bisnis Digital yang memiliki ketertarikan pada teknologi,
+        administrasi, pengembangan website, dan digital marketing.
+        Selamat datang di website personal saya.
+      </p>
+
+      <!-- Tombol menuju About dan Projects -->
+      <div class="home-buttons">
+        <a href="#tentang" class="btn btn-primary">Kenali Saya</a>
+        <a href="#proyek" class="btn btn-outline">Lihat Proyek</a>
+      </div>
+
+      <p class="social-text">
+        DIGITAL BUSINESS STUDENT · POLITEKNIK NEGERI BENGKALIS
+      </p>
+
+    </div>
+
+
+    <!-- Foto profil dengan efek Lanyard -->
+    <div class="lanyard-area">
+
+      <div class="lanyard-glow"></div>
+
+      <div class="lanyard-hanger" id="lanyard">
+
+        <div class="lanyard-anchor"></div>
+        <div class="strap"></div>
+        <div class="metal-clip"></div>
+
+        <div class="badge-wrap">
+
+          <div class="id-card" id="idCard">
+
+            <div class="id-face id-front full-photo">
+              <!-- Ganti foto ini dengan foto milik kamu -->
+              <img src="images/P1.jpeg" alt="Foto Muhammad Al Hafiz">
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     3.3 HTML TENTANG SAYA
+     Berisi deskripsi diri dan ketertarikan
+====================================================== -->
+<section id="tentang">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Tentang <span class="blue">Saya.</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Sedikit cerita mengenai diri saya, minat, dan hal yang sedang saya kembangkan.
+    </p>
+
+    <div class="about-grid">
+
+      <!-- Kartu siapa saya -->
+      <div class="about-card">
+        <h3>Siapa Saya?</h3>
+
+        <p>
+          Saya merupakan mahasiswa Program Studi Sarjana Terapan Bisnis Digital
+          di Politeknik Negeri Bengkalis. Saya memiliki minat dalam bidang
+          teknologi digital, administrasi bisnis, dan pengembangan sistem
+          berbasis website.
+        </p>
+      </div>
+
+      <!-- Kartu minat -->
+      <div class="about-card">
+        <h3>Minat & Ketertarikan</h3>
+
+        <p>
+          Saya tertarik mempelajari pengembangan website, pengolahan data,
+          digital marketing, serta pemanfaatan teknologi untuk membantu
+          pekerjaan menjadi lebih efektif dan terorganisasi.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     3.4 HTML BIODATA
+     Berisi informasi pribadi
+====================================================== -->
+<section id="biodata">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Biodata <span class="blue">Diri.</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Informasi singkat mengenai identitas dan latar belakang saya.
+    </p>
+
+    <div class="bio-grid">
+
+      <!-- Data nama -->
+      <div class="bio-item">
+        <small>Nama Lengkap</small>
+        <h4>Muhammad Al Hafiz</h4>
+      </div>
+
+      <!-- Data tempat dan tanggal lahir -->
+      <div class="bio-item">
+        <small>Tempat, Tanggal Lahir</small>
+        <h4>Dumai, 18 Mei 2005</h4>
+      </div>
+
+      <!-- Data perguruan tinggi -->
+      <div class="bio-item">
+        <small>Perguruan Tinggi</small>
+        <h4>Politeknik Negeri Bengkalis</h4>
+      </div>
+
+      <!-- Data jurusan -->
+      <div class="bio-item">
+        <small>Jurusan</small>
+        <h4>Administrasi Niaga</h4>
+      </div>
+
+      <!-- Data program studi -->
+      <div class="bio-item">
+        <small>Program Studi</small>
+        <h4>D4 Bisnis Digital</h4>
+      </div>
+
+      <!-- Data tempat kerja praktik -->
+      <div class="bio-item">
+        <small>Bekerja Di</small>
+        <h4>PT RAPP</h4>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     3.5 HTML RIWAYAT PENDIDIKAN
+     Berisi perjalanan pendidikan
+====================================================== -->
+<section id="pendidikan">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Riwayat <span class="blue">Pendidikan.</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Perjalanan pendidikan saya.
+    </p>
+
+    <div class="timeline">
+
+      <!-- Pendidikan perguruan tinggi -->
+      <div class="timeline-item">
+        <small>PERGURUAN TINGGI</small>
+        <h3>Politeknik Negeri Bengkalis</h3>
+        <p>Program Studi Sarjana Terapan Bisnis Digital.</p>
+      </div>
+
+      <!-- Pendidikan menengah -->
+      <div class="timeline-item">
+        <small>PENDIDIKAN MENENGAH</small>
+        <h3>SMA NEGERI 02 BUKIT BATU</h3>
+        <p>MIA 1A</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     3.6 HTML PROJECT
+     Berisi kumpulan proyek yang pernah dikerjakan
+====================================================== -->
+<section id="proyek">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Proyek <span class="blue">Saya.</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Beberapa proyek dan pengalaman yang pernah saya kerjakan selama proses
+      belajar dan kegiatan praktik. Arahkan mouse atau klik folder untuk
+      melihat detail.
+    </p>
+
+    <div class="project-grid">
+
+
+      <!-- PROJECT 01: TRAINING CALENDAR -->
+      <div class="folder-project">
+
+        <div class="folder-scene">
+
+          <div class="folder-back"></div>
+
+          <div class="folder-paper">
+            <strong>TRAINING</strong>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="folder-paper">
+            <strong>CALENDAR</strong>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="folder-paper">
+            <strong>PARTICIPANT</strong>
+            <span></span><span></span><span></span>
+          </div>
+
+          <!-- Catatan informasi folder -->
+          <div class="float-note note-one">
+            <b>01 / WEB</b>
+            Google Apps Script
+          </div>
+
+          <div class="float-note note-two">
+            <b>02 / DATA</b>
+            Jadwal dan kuota
+          </div>
+
+          <div class="float-note note-three">
+            <b>03 / SYSTEM</b>
+            Data peserta training
+          </div>
+
+          <div class="folder-front">PROJECT 01</div>
+
+        </div>
+
+        <!-- Judul proyek -->
+        <div class="folder-label">
+          <small>PROJECT 01</small>
+          <h3>Training Calendar</h3>
+          <p>Web Development</p>
+        </div>
+
+        <!-- Deskripsi proyek -->
+        <div class="folder-detail">
+          Pengembangan website pendaftaran peserta training menggunakan
+          Google Apps Script, termasuk pengelolaan jadwal, kuota,
+          dan informasi peserta training.
+        </div>
+
+        <div class="folder-hint">KLIK FOLDER UNTUK MEMBUKA</div>
+
+      </div>
+
+
+      <!-- PROJECT 02: WEBSITE K'OPA -->
+      <div class="folder-project">
+
+        <div class="folder-scene">
+
+          <div class="folder-back"></div>
+
+          <div class="folder-paper">
+            <strong>K'OPA</strong>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="folder-paper">
+            <strong>WEBSITE</strong>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="folder-paper">
+            <strong>MARKETING</strong>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="float-note note-one">
+            <b>01 / BRAND</b>
+            Lumpia Beef Panggang
+          </div>
+
+          <div class="float-note note-two">
+            <b>02 / WEB</b>
+            Katalog produk
+          </div>
+
+          <div class="float-note note-three">
+            <b>03 / DIGITAL</b>
+            Promosi online
+          </div>
+
+          <div class="folder-front">PROJECT 02</div>
+
+        </div>
+
+        <div class="folder-label">
+          <small>PROJECT 02</small>
+          <h3>Website K'OPA</h3>
+          <p>Digital Marketing</p>
+        </div>
+
+        <div class="folder-detail">
+          Implementasi digital marketing dan pengembangan website katalog
+          produk untuk UMKM Lumpia Beef Panggang K'OPA.
+        </div>
+
+        <div class="folder-hint">KLIK FOLDER UNTUK MEMBUKA</div>
+
+      </div>
+
+
+      <!-- PROJECT 03: PENGALAMAN KP -->
+      <div class="folder-project">
+
+        <div class="folder-scene">
+
+          <div class="folder-back"></div>
+
+          <div class="folder-paper">
+            <strong>PT RAPP</strong>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="folder-paper">
+            <strong>TRAINING</strong>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="folder-paper">
+            <strong>ACTIVITY</strong>
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="float-note note-one">
+            <b>01 / DATA</b>
+            Membuat Form Input TLP II (Basic VBA EXCEL)
+          </div>
+
+          <div class="float-note note-two">
+            <b>02 / MODULE</b>
+            Mendigitalisasi
+          </div>
+
+          <div class="float-note note-three">
+            <b>03 / DLP</b>
+            Pengawasan ujian
+          </div>
+
+          <div class="folder-front">PROJECT 03</div>
+
+        </div>
+
+        <div class="folder-label">
+          <small>PROJECT 03</small>
+          <h3>Pengalaman KP</h3>
+          <p>PT RAPP</p>
+        </div>
+
+        <div class="folder-detail">
+          Pengalaman Kerja Praktik di PT RAPP, meliputi pengelolaan data
+          training, penyusunan modul, dan pengawasan ujian DLP.
+        </div>
+
+        <div class="folder-hint">KLIK FOLDER UNTUK MEMBUKA</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     3.7 HTML MUSIK FAVORIT
+     Bagian aplikasi pemutar musik AuraSound
+====================================================== -->
+<section id="musik" class="music-section">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Musik <span class="blue">Favorit.</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Beberapa lagu favorit yang menemani aktivitas dan waktu santai saya.
+    </p>
+
+    <div class="aura-app">
+
+
+      <!-- HEADER AURASOUND -->
+      <div class="aura-header">
+
+        <!-- Logo aplikasi -->
+        <div class="aura-brand">
+
+          <div class="aura-logo">
+            <i class="fa-solid fa-music"></i>
+          </div>
+
+          <div>
+            <h3>AURASOUND</h3>
+            <small>MUSIC LIBRARY</small>
+          </div>
+
+        </div>
+
+        <!-- Pencarian lagu -->
+        <div class="aura-search">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="text"
+            id="auraSearch"
+            placeholder="Cari lagu atau artis..."
+          >
+
+        </div>
+
+        <!-- Profil pengguna -->
+        <div class="aura-user">
+          <div class="aura-avatar">HA</div>
+          <span>Malhafiz</span>
+        </div>
+
+      </div>
+
+
+      <!-- ISI AURASOUND -->
+      <div class="aura-body">
+
+
+        <!-- MENU KOLEKSI MUSIK -->
+        <aside class="aura-library">
+
+          <div class="aura-library-heading">
+            <span>
+              <i class="fa-solid fa-bookmark"></i>
+              Koleksi Musik
+            </span>
+            <i class="fa-solid fa-plus"></i>
+          </div>
+
+          <div class="aura-library-filter">
+            <span>Playlist</span>
+            <span>Artis</span>
+          </div>
+
+          <div class="aura-library-item active">
+
+            <div class="aura-library-icon">
+              <i class="fa-solid fa-music"></i>
+            </div>
+
+            <div>
+              <strong>Musik Favorit</strong>
+              <small>Playlist pribadi</small>
+            </div>
+
+          </div>
+
+          <div class="aura-library-item">
+
+            <div class="aura-library-icon">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+
+            <div>
+              <strong>Favorite Songs</strong>
+              <small>Koleksi pilihan</small>
+            </div>
+
+          </div>
+
+          <div class="aura-library-item">
+
+            <div class="aura-library-icon">
+              <i class="fa-solid fa-headphones"></i>
+            </div>
+
+            <div>
+              <strong>Now Playing</strong>
+              <small>Sedang diputar</small>
+            </div>
+
+          </div>
+
+        </aside>
+
+
+        <!-- DAFTAR PLAYLIST -->
+        <main class="aura-playlist">
+
+          <!-- Informasi playlist -->
+          <div class="aura-playlist-head">
+
+            <div class="aura-cover" id="auraPlaylistCover">
+              <i class="fa-solid fa-music"></i>
+            </div>
+
+            <div class="aura-playlist-info">
+
+              <small>PERSONAL PLAYLIST</small>
+
+              <h3>My Favorite Music</h3>
+
+              <p>
+                Kumpulan lagu pilihan yang menemani aktivitas
+                dan waktu santai.
+              </p>
+
+              <div class="aura-owner">
+                HA · Malhafiz ·
+                <span id="auraSongCount">1 lagu</span>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Tombol kontrol playlist -->
+          <div class="aura-actions">
+
+            <button class="aura-main-play" id="auraMainPlay" title="Putar playlist">
+              <i class="fa-solid fa-play" id="auraMainPlayIcon"></i>
+            </button>
+
+            <button class="aura-action" id="auraShuffle" title="Acak lagu">
+              <i class="fa-solid fa-shuffle"></i>
+            </button>
+
+            <button class="aura-action" id="auraFavorite" title="Favorit">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <button class="aura-action" id="auraRepeat" title="Ulangi lagu">
+              <i class="fa-solid fa-repeat"></i>
+            </button>
+
+          </div>
+
+
+          <!-- Judul kolom daftar lagu -->
+          <div class="aura-list-head">
+            <span>#</span>
+            <span>Judul Lagu</span>
+            <span style="text-align:right">
+              <i class="fa-regular fa-clock"></i>
+            </span>
+          </div>
+
+          <!-- Daftar lagu akan dibuat oleh JavaScript -->
+          <div class="aura-list" id="auraTrackList"></div>
+
+        </main>
+
+      </div>
+
+
+      <!-- PANEL PEMUTAR MUSIK BAGIAN BAWAH -->
+      <div class="aura-bottom">
+
+        <!-- Informasi lagu yang sedang diputar -->
+        <div class="aura-bottom-song">
+
+          <img
+            id="auraPlayerCover"
+            src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300"
+            alt="Cover lagu"
+          >
+
+          <div class="aura-bottom-info">
+            <strong id="auraPlayerTitle">Arti Hidup</strong>
+            <small id="auraPlayerArtist">Raim Laode</small>
+          </div>
+
+        </div>
+
+
+        <!-- Tombol kontrol musik -->
+        <div class="aura-player-center">
+
+          <div class="aura-controls">
+
+            <button id="auraShuffleControl" title="Acak">
+              <i class="fa-solid fa-shuffle"></i>
+            </button>
+
+            <button id="auraPrev" title="Sebelumnya">
+              <i class="fa-solid fa-backward-step"></i>
+            </button>
+
+            <button class="aura-play-pause" id="auraPlayPause" title="Putar/Jeda">
+              <i class="fa-solid fa-play" id="auraPlayIcon"></i>
+            </button>
+
+            <button id="auraNext" title="Berikutnya">
+              <i class="fa-solid fa-forward-step"></i>
+            </button>
+
+            <button id="auraRepeatControl" title="Ulangi">
+              <i class="fa-solid fa-repeat"></i>
+            </button>
+
+          </div>
+
+
+          <!-- Pengaturan durasi lagu -->
+          <div class="aura-progress">
+
+            <span id="auraCurrentTime">0:00</span>
+
+            <input
+              type="range"
+              id="auraProgress"
+              min="0"
+              max="100"
+              value="0"
+            >
+
+            <span id="auraDuration">0:00</span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Pengaturan volume -->
+        <div class="aura-volume">
+
+          <button id="auraMute" title="Mute">
+            <i class="fa-solid fa-volume-high" id="auraVolumeIcon"></i>
+          </button>
+
+          <input
+            type="range"
+            id="auraVolume"
+            min="0"
+            max="100"
+            value="80"
+          >
+
+        </div>
+
+      </div>
+
+
+      <!-- Footer pemutar musik -->
+      <div class="aura-footer">
+        <i class="fa-solid fa-wave-square"></i>
+        AURASOUND · MY FAVORITE MUSIC · MUHAMMAD AL HAFIZ
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     3.8 HTML GALERI
+     Berisi kumpulan foto dokumentasi
+====================================================== -->
+<section id="galeri">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      My <span class="blue">Gallery.</span>
+    </h2>
+
+    <p class="section-subtitle">
+      Kumpulan dokumentasi dan momen perjalanan saya.
+      Kamu bisa mengganti gambar dengan foto milik sendiri.
+    </p>
+
+    <!-- Wadah galeri -->
+    <div class="gallery-wrapper">
+
+      <div class="gallery-track" id="galleryTrack">
+
+        
+
+        <!-- Foto galeri 1 -->
+        <div class="gallery-item">
+          <img src="images/P2.jpeg" alt="Galeri foto 2">
+          <span>Anak Soleh</span>
+        </div>
+
+        <!-- Foto galeri 2 -->
+        <div class="gallery-item">
+          <img src="images/P3.jpeg" alt="Galeri foto 3">
+          <span>INTI BEM25</span>
+        </div>
+
+        <!-- Foto galeri 3 -->
+        <div class="gallery-item">
+          <img src="images/P6.jpeg" alt="Galeri foto 1">
+          <span>MENAG BEM25</span>
+        </div>
+
+
+        <!-- Foto galeri 4 -->
+        <div class="gallery-item">
+          <img src="images/P4.jpeg" alt="Galeri foto 4">
+          <span>PLETON19</span>
+        </div>
+
+        <!-- Foto galeri 5 -->
+        <div class="gallery-item">
+          <img src="images/P5.jpeg" alt="Galeri foto 5">
+          <span>BD23</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <p class="gallery-note">
+      ← Geser galeri untuk melihat foto lainnya →
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     3.9 HTML KONTAK
+     Bagian untuk menghubungi pemilik website
+====================================================== -->
+<section id="kontak">
+
+  <div class="container">
+
+    <div class="contact-box">
+
+      <h2>
+        Mari <span class="blue">Terhubung.</span>
+      </h2>
+
+      <p>
+        Terima kasih telah mengunjungi website personal saya.
+        Silakan hubungi saya melalui email jika ingin berdiskusi
+        atau menjalin komunikasi.
+      </p>
+
+      <!-- Ganti email dengan email pribadi -->
+      <a href="mailto:malhafiz986@gmail.com" class="btn btn-primary">
+        Hubungi Saya
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     3.10 HTML FOOTER
+     Bagian paling bawah website
+====================================================== -->
+<footer class="site-footer">
+
+  <div class="container">
+    © 2026 Muhammad Al Hafiz. All Rights Reserved.
+  </div>
+
+</footer>
+
+
+<!-- =====================================================
+     3.11 HTML MODAL FOTO
+     Tampilan foto besar ketika gambar galeri diklik
+====================================================== -->
+<div class="image-modal" id="imageModal">
+
+  <!-- Tombol tutup modal -->
+  <button class="modal-close" id="modalClose">&times;</button>
+
+  <!-- Gambar yang diperbesar -->
+  <img src="" id="modalImage" alt="Foto galeri">
+
+</div>
+
+
+<!-- =====================================================
+     3.12 HTML AUDIO
+     Elemen audio untuk memutar file MP3
+====================================================== -->
+<audio id="auraAudio" preload="metadata"></audio>
+
+
+
+<!-- =====================================================
+     BAGIAN 4: JAVASCRIPT
+     Mengatur fungsi, interaksi, dan animasi website
+====================================================== -->
+<script>
+
+
+/* =====================================================
+   4.1 JAVASCRIPT JELLY RADIO NAVBAR
+   Mengatur menu aktif dan animasi navbar
+====================================================== */
+
+// Mengambil semua menu navbar
+const jellyLinks = document.querySelectorAll(".jelly-link");
+
+// Fungsi untuk mengaktifkan menu
+function setActiveJelly(sectionName) {
+
+  jellyLinks.forEach(link => {
+
+    const isActive = link.dataset.section === sectionName;
+
+    link.classList.toggle("active", isActive);
+
+  });
+
+}
+
+// Animasi ketika menu diklik
+jellyLinks.forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    const sectionName = link.dataset.section;
+
+    setActiveJelly(sectionName);
+
+    link.classList.remove("jelly-pop");
+
+    void link.offsetWidth;
+
+    link.classList.add("jelly-pop");
+
+    setTimeout(() => {
+      link.classList.remove("jelly-pop");
+    }, 600);
+
+  });
+
+});
+
+
+// Mengatur hubungan bagian halaman dengan menu navbar
+// Biodata dan Pendidikan tetap menggunakan menu About
+const sectionMapping = {
+  home:"home",
+  tentang:"tentang",
+  biodata:"tentang",
+  pendidikan:"tentang",
+  proyek:"proyek",
+  musik:"musik",
+  galeri:"galeri",
+  kontak:"kontak"
+};
+
+
+// Mengambil semua bagian website untuk dipantau
+const observedSections = document.querySelectorAll(
+  "#home, #tentang, #biodata, #pendidikan, #proyek, #musik, #galeri, #kontak"
+);
+
+
+// Mengubah menu aktif berdasarkan posisi scroll
+const sectionObserver = new IntersectionObserver(entries => {
+
+  const visibleSections = entries
+    .filter(entry => entry.isIntersecting)
+    .sort((a,b) => b.intersectionRatio - a.intersectionRatio);
+
+  if (visibleSections.length) {
+
+    const sectionId = visibleSections[0].target.id;
+
+    const activeMenu = sectionMapping[sectionId];
+
+    if (activeMenu) {
+      setActiveJelly(activeMenu);
+    }
+
+  }
+
+}, {
+  root:null,
+  rootMargin:"-25% 0px -55% 0px",
+  threshold:[0,.1,.25,.5,.75]
+});
+
+
+// Memantau semua bagian halaman
+observedSections.forEach(section => {
+  sectionObserver.observe(section);
+});
+
+
+
+/* =====================================================
+   4.2 JAVASCRIPT LANYARD
+   Mengatur gerakan foto ID card ketika ditarik mouse
+====================================================== */
+
+// Mengambil elemen Lanyard
+const lanyard = document.getElementById("lanyard");
+
+// Variabel gerakan Lanyard
+let dragging = false;
+let pointerStartX = 0;
+let pointerStartY = 0;
+let angle = 0;
+let velocity = 0;
+let offsetX = 0;
+let offsetY = 0;
+let lastTime = 0;
+
+// Membatasi nilai gerakan
+const clamp = (value, min, max) =>
+  Math.max(min, Math.min(max, value));
+
+
+// Animasi gerakan Lanyard
+function animateLanyard(time) {
+
+  const dt = lastTime
+    ? Math.min((time-lastTime)/16.67, 2)
+    : 1;
+
+  lastTime = time;
+
+  if (!dragging) {
+
+    velocity += -angle * .012 * dt;
+
+    velocity *= Math.pow(.94, dt);
+
+    angle += velocity * dt;
+
+    offsetX *= Math.pow(.96, dt);
+
+    offsetY *= Math.pow(.94, dt);
+
+    if (Math.abs(angle) < .03 && Math.abs(velocity) < .03) {
+
+      angle = 0;
+      velocity = 0;
+
+    }
+
+  }
+
+  lanyard.style.transform =
+    `translate(${offsetX}px,${offsetY}px) rotate(${angle}deg)`;
+
+  requestAnimationFrame(animateLanyard);
+
+}
+
+// Menjalankan animasi terus-menerus
+requestAnimationFrame(animateLanyard);
+
+
+// Ketika mouse atau jari mulai menarik Lanyard
+lanyard.addEventListener("pointerdown", event => {
+
+  dragging = true;
+
+  pointerStartX = event.clientX;
+  pointerStartY = event.clientY;
+
+  lanyard.classList.add("dragging");
+
+  lanyard.setPointerCapture(event.pointerId);
+
+});
+
+
+// Ketika mouse atau jari bergerak
+lanyard.addEventListener("pointermove", event => {
+
+  if (!dragging) return;
+
+  const dx = event.clientX - pointerStartX;
+  const dy = event.clientY - pointerStartY;
+
+  const nextAngle = clamp(angle + dx * .16, -45, 45);
+
+  velocity = (nextAngle - angle) * .35;
+
+  angle = nextAngle;
+
+  offsetX = clamp(offsetX + dx * .12, -65, 65);
+
+  offsetY = clamp(offsetY + dy * .08, -25, 30);
+
+  pointerStartX = event.clientX;
+  pointerStartY = event.clientY;
+
+});
+
+
+// Fungsi ketika Lanyard dilepaskan
+function releaseLanyard() {
+
+  if (!dragging) return;
+
+  dragging = false;
+
+  lanyard.classList.remove("dragging");
+
+  velocity += -offsetX * .012;
+
+}
+
+lanyard.addEventListener("pointerup", releaseLanyard);
+lanyard.addEventListener("pointercancel", releaseLanyard);
+lanyard.addEventListener("lostpointercapture", releaseLanyard);
+
+
+// Klik dua kali untuk mengembalikan posisi Lanyard
+lanyard.addEventListener("dblclick", () => {
+
+  angle = 0;
+  velocity = 0;
+  offsetX = 0;
+  offsetY = 0;
+
+});
+
+
+
+/* =====================================================
+   4.3 JAVASCRIPT PROJECT FOLDER
+   Mengatur efek buka dan tutup folder proyek
+====================================================== */
+
+// Mengambil seluruh folder proyek
+document.querySelectorAll(".folder-project").forEach(folder => {
+
+  folder.addEventListener("click", () => {
+
+    // Menutup folder lainnya
+    document.querySelectorAll(".folder-project").forEach(other => {
+
+      if (other !== folder) {
+        other.classList.remove("open");
+      }
+
+    });
+
+    // Membuka atau menutup folder yang diklik
+    folder.classList.toggle("open");
+
+  });
+
+});
+
+
+
+/* =====================================================
+   4.4 JAVASCRIPT AURASOUND MUSIC PLAYER
+   Mengatur daftar lagu dan fungsi pemutar musik
+
+   CARA MENAMBAHKAN LAGU:
+   1. Simpan file MP3 ke folder music.
+   2. Tambahkan data lagu ke favoriteSongs.
+   3. Isi judul, artis, album, file, dan cover.
+====================================================== */
+
+// Daftar lagu favorit
+const favoriteSongs = [
+
+  {
+    title:"Arti Hidup",
+    artist:"Raim Laode",
+    album:"Favorite Songs",
+    file:"music/L1.mp3",
+    cover:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400"
+  }
+
+];
+
+
+// Mengambil elemen HTML pemutar musik
+const auraAudio = document.getElementById("auraAudio");
+
+const auraTrackList = document.getElementById("auraTrackList");
+
+const auraSearch = document.getElementById("auraSearch");
+
+const auraPlayPause = document.getElementById("auraPlayPause");
+
+const auraPlayIcon = document.getElementById("auraPlayIcon");
+
+const auraMainPlayIcon = document.getElementById("auraMainPlayIcon");
+
+const auraProgress = document.getElementById("auraProgress");
+
+const auraCurrentTime = document.getElementById("auraCurrentTime");
+
+const auraDuration = document.getElementById("auraDuration");
+
+const auraVolume = document.getElementById("auraVolume");
+
+const auraVolumeIcon = document.getElementById("auraVolumeIcon");
+
+
+// Variabel status pemutar musik
+let currentTrack = 0;
+
+let isAuraPlaying = false;
+
+let isShuffle = false;
+
+let isRepeat = false;
+
+let previousVolume = .8;
+
+
+// Mengubah durasi menjadi format menit:detik
+function formatAuraTime(seconds) {
+
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const min = Math.floor(seconds / 60);
+
+  const sec = Math.floor(seconds % 60);
+
+  return `${min}:${String(sec).padStart(2,"0")}`;
+
+}
+
+
+// Menampilkan daftar lagu pada layar
+function renderAuraSongs(list = favoriteSongs) {
+
+  auraTrackList.innerHTML = "";
+
+  // Jika lagu tidak ditemukan
+  if (!list.length) {
+
+    auraTrackList.innerHTML =
+      '<div class="aura-empty">Lagu tidak ditemukan.</div>';
+
+    return;
+
+  }
+
+
+  // Menampilkan setiap lagu
+  list.forEach(song => {
+
+    const index = favoriteSongs.indexOf(song);
+
+    const row = document.createElement("button");
+
+    row.type = "button";
+
+    row.className =
+      "aura-track" + (index === currentTrack ? " active" : "");
+
+
+    // Isi informasi lagu
+    row.innerHTML = `
+      <span class="aura-track-number">
+        ${String(index+1).padStart(2,"0")}
+      </span>
+
+      <span class="aura-track-main">
+
+        <img src="${song.cover}" alt="Cover lagu">
+
+        <span class="aura-track-info">
+
+          <strong>${song.title}</strong>
+
+          <small>${song.artist} · ${song.album}</small>
+
+        </span>
+
+      </span>
+
+      <span class="aura-track-duration">
+        <i class="fa-solid fa-music"></i>
+      </span>
+    `;
+
+
+    // Memutar lagu ketika dipilih
+    row.addEventListener("click", () => {
+      loadAuraTrack(index, true);
+    });
+
+    auraTrackList.appendChild(row);
+
+  });
+
+}
+
+
+// Memuat lagu yang dipilih
+function loadAuraTrack(index, autoplay = false) {
+
+  if (!favoriteSongs.length) return;
+
+  currentTrack =
+    (index + favoriteSongs.length) % favoriteSongs.length;
+
+  const song = favoriteSongs[currentTrack];
+
+
+  // Mengatur file audio
+  auraAudio.src = song.file;
+
+  auraAudio.load();
+
+
+  // Mengubah informasi lagu pada layar
+  document.getElementById("auraPlayerTitle").textContent = song.title;
+
+  document.getElementById("auraPlayerArtist").textContent = song.artist;
+
+  document.getElementById("auraPlayerCover").src = song.cover;
+
+  document.getElementById("auraSongCount").textContent =
+    `${favoriteSongs.length} lagu`;
+
+
+  // Mengubah cover playlist
+  document.getElementById("auraPlaylistCover").innerHTML =
+    `<img src="${song.cover}" alt="Cover playlist">`;
+
+
+  // Mengatur ulang durasi
+  auraProgress.value = 0;
+
+  auraCurrentTime.textContent = "0:00";
+
+  auraDuration.textContent = "0:00";
+
+
+  // Memperbarui daftar lagu
+  renderAuraSongs();
+
+
+  // Memutar atau menghentikan lagu
+  if (autoplay) {
+    playAura();
+  } else {
+    pauseAura();
+  }
+
+}
+
+
+// Memperbarui ikon tombol Play dan Pause
+function updateAuraButtons() {
+
+  const iconClass = isAuraPlaying
+    ? "fa-solid fa-pause"
+    : "fa-solid fa-play";
+
+  auraPlayIcon.className = iconClass;
+
+  auraMainPlayIcon.className = iconClass;
+
+}
+
+
+// Fungsi memutar lagu
+async function playAura() {
+
+  if (!favoriteSongs.length) return;
+
+  try {
+
+    await auraAudio.play();
+
+    isAuraPlaying = true;
+
+  } catch (error) {
+
+    console.warn(
+      "Audio tidak dapat diputar. Periksa file music/L1.mp3.",
+      error
+    );
+
+    isAuraPlaying = false;
+
+  }
+
+  updateAuraButtons();
+
+  renderAuraSongs();
+
+}
+
+
+// Fungsi menghentikan lagu
+function pauseAura() {
+
+  auraAudio.pause();
+
+  isAuraPlaying = false;
+
+  updateAuraButtons();
+
+  renderAuraSongs();
+
+}
+
+
+// Fungsi Play dan Pause
+function toggleAura() {
+
+  if (auraAudio.paused) {
+    playAura();
+  } else {
+    pauseAura();
+  }
+
+}
+
+
+// Tombol Play pada playlist
+document.getElementById("auraMainPlay")
+  .addEventListener("click", toggleAura);
+
+
+// Tombol Play dan Pause bagian bawah
+auraPlayPause.addEventListener("click", toggleAura);
+
+
+// Fungsi menuju lagu berikutnya
+function nextAuraTrack() {
+
+  if (isShuffle && favoriteSongs.length > 1) {
+
+    let nextIndex = currentTrack;
+
+    while (nextIndex === currentTrack) {
+
+      nextIndex = Math.floor(
+        Math.random() * favoriteSongs.length
+      );
+
+    }
+
+    loadAuraTrack(nextIndex, true);
+
+  } else {
+
+    loadAuraTrack(currentTrack + 1, true);
+
+  }
+
+}
+
+
+// Fungsi kembali ke lagu sebelumnya
+function previousAuraTrack() {
+
+  if (auraAudio.currentTime > 3) {
+
+    auraAudio.currentTime = 0;
+
+    return;
+
+  }
+
+  loadAuraTrack(currentTrack - 1, true);
+
+}
+
+
+// Tombol Next dan Previous
+document.getElementById("auraNext")
+  .addEventListener("click", nextAuraTrack);
+
+document.getElementById("auraPrev")
+  .addEventListener("click", previousAuraTrack);
+
+
+// Fungsi acak lagu
+function toggleShuffle() {
+
+  isShuffle = !isShuffle;
+
+  document.getElementById("auraShuffle").style.color =
+    isShuffle ? "#8c6d53" : "";
+
+  document.getElementById("auraShuffleControl").style.color =
+    isShuffle ? "#8c6d53" : "";
+
+}
+
+
+// Tombol Shuffle
+document.getElementById("auraShuffle")
+  .addEventListener("click", toggleShuffle);
+
+document.getElementById("auraShuffleControl")
+  .addEventListener("click", toggleShuffle);
+
+
+// Fungsi mengulang lagu
+function toggleRepeat() {
+
+  isRepeat = !isRepeat;
+
+  auraAudio.loop = isRepeat;
+
+  document.getElementById("auraRepeat").style.color =
+    isRepeat ? "#8c6d53" : "";
+
+  document.getElementById("auraRepeatControl").style.color =
+    isRepeat ? "#8c6d53" : "";
+
+}
+
+
+// Tombol Repeat
+document.getElementById("auraRepeat")
+  .addEventListener("click", toggleRepeat);
+
+document.getElementById("auraRepeatControl")
+  .addEventListener("click", toggleRepeat);
+
+
+// Fungsi tombol favorit
+document.getElementById("auraFavorite")
+  .addEventListener("click", event => {
+
+    const icon = event.currentTarget.querySelector("i");
+
+    const liked = icon.classList.contains("fa-solid");
+
+    icon.className = liked
+      ? "fa-regular fa-heart"
+      : "fa-solid fa-heart";
+
+    event.currentTarget.style.color = liked
+      ? ""
+      : "#8c6d53";
+
+  });
+
+
+// Memperbarui posisi durasi lagu
+auraAudio.addEventListener("timeupdate", () => {
+
+  if (!Number.isFinite(auraAudio.duration)) return;
+
+  auraProgress.value =
+    (auraAudio.currentTime / auraAudio.duration) * 100;
+
+  auraCurrentTime.textContent =
+    formatAuraTime(auraAudio.currentTime);
+
+  auraDuration.textContent =
+    formatAuraTime(auraAudio.duration);
+
+});
+
+
+// Mengambil durasi lagu
+auraAudio.addEventListener("loadedmetadata", () => {
+
+  auraDuration.textContent =
+    formatAuraTime(auraAudio.duration);
+
+});
+
+
+// Mengatur posisi lagu melalui garis durasi
+auraProgress.addEventListener("input", () => {
+
+  if (Number.isFinite(auraAudio.duration)) {
+
+    auraAudio.currentTime =
+      (auraProgress.value / 100) * auraAudio.duration;
+
+  }
+
+});
+
+
+// Ketika lagu selesai
+auraAudio.addEventListener("ended", () => {
+
+  if (!isRepeat) {
+
+    if (favoriteSongs.length > 1) {
+
+      nextAuraTrack();
+
+    } else {
+
+      isAuraPlaying = false;
+
+      auraAudio.currentTime = 0;
+
+      updateAuraButtons();
+
+      renderAuraSongs();
+
+    }
+
+  }
+
+});
+
+
+// Mengatur volume
+auraVolume.addEventListener("input", () => {
+
+  auraAudio.volume = auraVolume.value / 100;
+
+  if (auraAudio.volume > 0) {
+    previousVolume = auraAudio.volume;
+  }
+
+  updateAuraVolumeIcon();
+
+});
+
+
+// Tombol Mute dan Unmute
+document.getElementById("auraMute")
+  .addEventListener("click", () => {
+
+    if (auraAudio.volume > 0) {
+
+      previousVolume = auraAudio.volume;
+
+      auraAudio.volume = 0;
+
+      auraVolume.value = 0;
+
+    } else {
+
+      auraAudio.volume = previousVolume || .8;
+
+      auraVolume.value = auraAudio.volume * 100;
+
+    }
+
+    updateAuraVolumeIcon();
+
+  });
+
+
+// Memperbarui ikon volume
+function updateAuraVolumeIcon() {
+
+  if (auraAudio.volume === 0) {
+
+    auraVolumeIcon.className = "fa-solid fa-volume-xmark";
+
+  } else if (auraAudio.volume < .5) {
+
+    auraVolumeIcon.className = "fa-solid fa-volume-low";
+
+  } else {
+
+    auraVolumeIcon.className = "fa-solid fa-volume-high";
+
+  }
+
+}
+
+
+// Fungsi pencarian lagu
+auraSearch.addEventListener("input", event => {
+
+  const keyword = event.target.value.toLowerCase().trim();
+
+  const filtered = favoriteSongs.filter(song =>
+
+    song.title.toLowerCase().includes(keyword) ||
+    song.artist.toLowerCase().includes(keyword) ||
+    song.album.toLowerCase().includes(keyword)
+
+  );
+
+  renderAuraSongs(filtered);
+
+});
+
+
+// Pengaturan volume awal
+auraAudio.volume = .8;
+
+auraVolume.value = 80;
+
+updateAuraVolumeIcon();
+
+
+// Memuat lagu pertama ketika website dibuka
+loadAuraTrack(0, false);
+
+
+/* =========================================
+   AUTO SIZE GALLERY PORTRAIT & LANDSCAPE
+========================================= */
+
+function resizeGalleryImages() {
+
+  document.querySelectorAll(".gallery-item").forEach(item => {
+
+    const img = item.querySelector("img");
+
+    function setGallerySize() {
+
+      if (!img.naturalWidth || !img.naturalHeight) return;
+
+      const ratio = img.naturalWidth / img.naturalHeight;
+
+      const galleryHeight = window.innerWidth <= 600 ? 270 : 320;
+
+      let width = galleryHeight * ratio;
+
+      // Batas lebar agar galeri tetap rapi
+      width = Math.max(155, Math.min(width, 430));
+
+      item.style.setProperty(
+        "--gallery-width",
+        width + "px"
+      );
+
+    }
+
+    if (img.complete) {
+      setGallerySize();
+    } else {
+      img.addEventListener("load", setGallerySize, { once: true });
+    }
+
+  });
+
+}
+
+resizeGalleryImages();
+
+window.addEventListener("resize", resizeGalleryImages);
+
+/* =====================================================
+   4.5 JAVASCRIPT GALERI DRAG
+   Mengatur fungsi geser foto menggunakan mouse atau jari
+====================================================== */
+
+// Mengambil wadah galeri
+const galleryTrack = document.getElementById("galleryTrack");
+
+// Variabel untuk gerakan galeri
+let galleryDown = false;
+
+let galleryStart = 0;
+
+let galleryScroll = 0;
+
+let galleryMoved = false;
+
+
+// Ketika mulai menggeser galeri
+galleryTrack.addEventListener("pointerdown", event => {
+
+  galleryDown = true;
+
+  galleryMoved = false;
+
+  galleryTrack.classList.add("dragging");
+
+  galleryStart = event.clientX;
+
+  galleryScroll = galleryTrack.scrollLeft;
+
+  galleryTrack.setPointerCapture(event.pointerId);
+
+});
+
+
+// Ketika galeri digeser
+galleryTrack.addEventListener("pointermove", event => {
+
+  if (!galleryDown) return;
+
+  const distance = event.clientX - galleryStart;
+
+  if (Math.abs(distance) > 5) {
+    galleryMoved = true;
+  }
+
+  galleryTrack.scrollLeft = galleryScroll - distance;
+
+});
+
+
+// Fungsi menghentikan gerakan galeri
+function stopGalleryDrag() {
+
+  galleryDown = false;
+
+  galleryTrack.classList.remove("dragging");
+
+}
+
+galleryTrack.addEventListener("pointerup", stopGalleryDrag);
+
+galleryTrack.addEventListener("pointercancel", stopGalleryDrag);
+
+galleryTrack.addEventListener("lostpointercapture", stopGalleryDrag);
+
+
+
+/* =====================================================
+   4.6 JAVASCRIPT MODAL GALERI
+   Membuka foto dalam ukuran besar ketika diklik
+====================================================== */
+
+// Mengambil elemen modal
+const imageModal = document.getElementById("imageModal");
+
+const modalImage = document.getElementById("modalImage");
+
+
+// Mengambil semua foto galeri
+document.querySelectorAll(".gallery-item img").forEach(img => {
+
+  img.addEventListener("click", () => {
+
+    // Mencegah modal terbuka ketika foto hanya sedang digeser
+    if (galleryMoved) {
+
+      galleryMoved = false;
+
+      return;
+
+    }
+
+    // Menampilkan foto yang dipilih
+    modalImage.src = img.src;
+
+    imageModal.classList.add("show");
+
+  });
+
+});
+
+
+// Tombol menutup modal
+document.getElementById("modalClose")
+  .addEventListener("click", () => {
+
+    imageModal.classList.remove("show");
+
+  });
+
+
+// Menutup modal ketika area luar foto diklik
+imageModal.addEventListener("click", event => {
+
+  if (event.target === imageModal) {
+
+    imageModal.classList.remove("show");
+
+  }
+
+});
+
+
+
+/* =====================================================
+   4.7 JAVASCRIPT TOMBOL ESCAPE
+   Menutup foto modal menggunakan tombol Escape
+====================================================== */
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape") {
+
+    imageModal.classList.remove("show");
+
+  }
+
+});
+
+
+/* =====================================================
+   AKHIR JAVASCRIPT
+   Semua fungsi website berada di atas bagian ini
+====================================================== */
+
+</script>
+
+</body>
+</html>
